@@ -1,0 +1,288 @@
+/* =====================================================
+   Finathon 2026 – Login Page Styles
+   Strictly following Style Guide
+===================================================== */
+
+/* -------------------------------
+   Fonts
+-------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mulish:wght@400;600&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css');
+@import './crossword.css';
+
+/* -------------------------------
+   Design Tokens
+-------------------------------- */
+:root {
+    /* Primary */
+    --primary: #3377FF;
+    --primary-dark: #2659BF;
+    --primary-light: #99BBFF;
+    --primary-subtle: #E3EDFF;
+
+    /* Dark */
+    --dark-1: #3A3A3C;
+    --dark-2: #6B7588;
+    --dark-3: #8F90A6;
+    --dark-4: #C7C9D9;
+
+    /* Light */
+    --light-1: #DDE5E9;
+    --light-2: #EBEBF0;
+    --light-3: #F2F2F5;
+    --light-4: #FAFAFC;
+
+    --error: #FF3B3B;
+    --success: #06C270;
+    --warning: #FFCC00;
+    --info: #0066F7;
+    --muted: #6B7588;
+    --light: #DDE5E9;
+    --dark: #3A3A3C;
+    --white: #FFFFFF;
+    --black: #000000;
+
+    /* Light Mode (Default) */
+    --bg-primary: #FAFAFC;
+    --bg-secondary: #F2F2F5;
+    --bg-tertiary: #EBEBF0;
+    --text-primary: #3A3A3C;
+    --text-secondary: #6B7588;
+    --text-tertiary: #8F90A6;
+    --border-color: #EBEBF0;
+    --card-bg: #FFFFFF;
+    --card-border: #EBEBF0;
+
+    /* Button Colors - Light Mode */
+    --btn-primary-bg: #3377FF;
+    --btn-primary-text: #FFFFFF;
+    --btn-success-bg: #06C270;
+    --btn-success-text: #FFFFFF;
+    --btn-warning-bg: #FFCC00;
+    --btn-warning-text: #3A3A3C;
+    --btn-danger-bg: #FF3B3B;
+    --btn-danger-text: #FFFFFF;
+    --btn-secondary-bg: #6B7588;
+    --btn-secondary-text: #FFFFFF;
+}
+
+/* Dark Mode */
+[data-theme='dark'] {
+    /* Dark Mode Color Scheme */
+    --bg-primary: #1A1A1E;
+    --bg-secondary: #2A2A2F;
+    --bg-tertiary: #3A3A3C;
+    --text-primary: #FAFAFC;
+    --text-secondary: #C7C9D9;
+    --text-tertiary: #8F90A6;
+    --border-color: #3A3A3C;
+    --card-bg: #2A2A2F;
+    --card-border: #3A3A3C;
+
+    /* Button Colors - Dark Mode */
+    --btn-primary-bg: #3377FF;
+    --btn-primary-text: #FFFFFF;
+    --btn-success-bg: #04A957;
+    --btn-success-text: #FFFFFF;
+    --btn-warning-bg: #CC9900;
+    --btn-warning-text: #FFFFFF;
+    --btn-danger-bg: #E63030;
+    --btn-danger-text: #FFFFFF;
+    --btn-secondary-bg: #5A6270;
+    --btn-secondary-text: #FFFFFF;
+}
+
+/* -------------------------------
+   Base
+-------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Mulish', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html,
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+.landing-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.landing-topbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.landing-team {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .landing-team {
+    background: rgba(42, 42, 47, 0.75);
+    border-color: var(--border-color);
+}
+
+.landing-userbtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.landing-userbtn i {
+    font-size: 22px;
+    color: var(--text-primary);
+}
+
+[data-theme='dark'] .landing-userbtn {
+    background: rgba(42, 42, 47, 0.8);
+    border-color: var(--border-color);
+}
+
+.landing-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.landing-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--text-primary);
+}
+
+.landing-subtitle {
+    margin: 10px 0 0;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.landing-dropdown {
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 0;
+    min-width: 280px;
+    transform: translate(0px, 46px);
+    position: absolute;
+    inset: 0px 0px auto auto;
+    margin: 0px;
+    background: var(--card-bg);
+    transition: all 0.3s ease;
+}
+
+.landing-userline {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.landing-userline i {
+    font-size: 28px;
+    color: var(--text-secondary);
+}
+
+.landing-username {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.landing-userdetail {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.fixed-screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fixed-screen.bg-cover {
+    background: url("../assets/hackathon_bg.webp") center / cover no-repeat;
+}
+
+.center-card {
+    width: min(520px, calc(100% - 48px));
+    padding: 48px 40px;
+    border-radius: 16px;
+    background: rgba(41, 40, 40, 0.66);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--primary-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.cta-btn {
+    padding: 14px 40px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    background: var(--primary);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cta-btn:hover {
+    background: var(--primary-dark);
+}
+
+.cta-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(51, 119, 255, 0.3);
+}
+  

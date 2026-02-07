@@ -1,0 +1,64 @@
+.popup-message {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  min-width: 260px;
+  max-width: 90vw;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(51, 119, 255, 0.12), 0 1.5px 6px rgba(0,0,0,0.08);
+  padding: 18px 32px 18px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: var(--dark-1);
+  animation: popup-fade-in 0.3s;
+}
+
+.popup-message-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.popup-message-icon {
+  font-size: 1.6rem;
+}
+
+.popup-message-text {
+  flex: 1;
+  font-weight: 600;
+}
+
+.popup-message-close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--dark-2);
+  cursor: pointer;
+  margin-left: 8px;
+  transition: color 0.2s;
+}
+.popup-message-close:hover {
+  color: var(--primary);
+}
+
+.popup-success {
+  border-left: 6px solid var(--success);
+}
+.popup-error {
+  border-left: 6px solid var(--error);
+}
+.popup-info {
+  border-left: 6px solid var(--primary);
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

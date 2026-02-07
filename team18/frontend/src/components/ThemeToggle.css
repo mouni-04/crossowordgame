@@ -1,0 +1,36 @@
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--light-2);
+  background: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--dark-1);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--light-3);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+[data-theme='dark'] .theme-toggle {
+  background: rgba(58, 58, 60, 0.8);
+  border-color: var(--dark-2);
+  color: var(--light-4);
+}
+
+[data-theme='dark'] .theme-toggle:hover {
+  background: rgba(58, 58, 60, 0.95);
+  border-color: var(--primary);
+  color: var(--primary);
+}
